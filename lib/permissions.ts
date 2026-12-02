@@ -46,7 +46,8 @@ export function canAccessRoute({
     const normalizedRequiredPermission = requiredPermission.trim().toLowerCase();
 
     if (normalizedRequiredPermission === GESTION_SOLICITUDES_PERMISSION) {
-        const roleCanManageSolicitudes = normalized === ROLES.ADMINISTRATIVO || normalized === ROLES.MESADEPARTES;
+        const roleCanManageSolicitudes = normalized === ROLES.ADMINISTRATIVO ||
+            normalized === ROLES.MESADEPARTES || normalized === ROLES.GENERAL;
         return roleCanManageSolicitudes && hasPermission(permissions, requiredPermission);
     }
 
